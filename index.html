@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Chess - Opponent Setup</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="modal.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chess-board"></i> Magic Chess - Opponent Setup</h1>
+            <p class="subtitle">Atur lawan untuk setiap babak - Babak 1 (1.1-1.4), Babak 2+ (X.1-X.6)</p>
+        </header>
+        
+        <div class="app-container">
+            <!-- Current Round Panel -->
+            <div class="panel">
+                <div class="round-display">
+                    <div class="current-round" id="currentRound">Babak 1.1</div>
+                    <div class="phase-type" id="phaseType">Atur Lawan Manual</div>
+                </div>
+                
+                <div class="opponent-display">
+                    <div class="next-opponent-label">Lawan Selanjutnya:</div>
+                    <div class="next-opponent" id="nextOpponent">- Pilih Lawan -</div>
+                    <div class="status-info" id="statusInfo">Status: Hidup</div>
+                </div>
+                
+                <div class="cycle-info">
+                    <i class="fas fa-sync-alt"></i> <strong>Sistem Siklus 7 Player:</strong><br>
+                    Jika di Babak 1.2 lawan "Adalos", maka di Babak 2.6 akan lawan "Adalos" lagi, lalu Babak 3.5 lawan "Adalos", dst.
+                </div>
+                
+                <div class="player-cycle-controls">
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle1" value="Adalos" placeholder="Player 1">
+                        <div class="player-cycle-label">Urutan 1</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle2" value="Budi" placeholder="Player 2">
+                        <div class="player-cycle-label">Urutan 2</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle3" value="Caca" placeholder="Player 3">
+                        <div class="player-cycle-label">Urutan 3</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle4" value="Dedi" placeholder="Player 4">
+                        <div class="player-cycle-label">Urutan 4</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle5" value="Eka" placeholder="Player 5">
+                        <div class="player-cycle-label">Urutan 5</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle6" value="Fani" placeholder="Player 6">
+                        <div class="player-cycle-label">Urutan 6</div>
+                    </div>
+                    <div>
+                        <input type="text" class="player-cycle-input" id="playerCycle7" value="Gani" placeholder="Player 7">
+                        <div class="player-cycle-label">Urutan 7</div>
+                    </div>
+                </div>
+                
+                <!-- TOMBOL BABAK BERIKUTNYA DI ATAS STATUS PLAYER -->
+                <div class="top-controls">
+                    <button class="btn btn-next" id="nextRoundBtn">
+                        <i class="fas fa-forward"></i> Babak Berikutnya
+                    </button>
+                </div>
+                
+                <div class="player-status-controls">
+                    <div class="status-header">
+                        <i class="fas fa-heart"></i> Status Player:
+                    </div>
+                    <div class="status-list" id="statusList">
+                        <!-- Status player akan ditampilkan di sini -->
+                    </div>
+                </div>
+                
+                <!-- TOMBOL SIMPAN KONFIGURASI DI BAWAH STATUS PLAYER -->
+                <div class="bottom-controls">
+                    <button class="btn btn-save" id="saveBtn">
+                        <i class="fas fa-save"></i> Simpan Konfigurasi
+                    </button>
+                    <button class="btn btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset Semua
+                    </button>
+                </div>
+                
+                <button class="btn btn-apply" id="applyCycleBtn">
+                    <i class="fas fa-magic"></i> Terapkan Siklus ke Semua Babak
+                </button>
+                
+                <div class="extra-controls">
+                    <button class="btn btn-export" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Ekspor Data
+                    </button>
+                    <button class="btn btn-import" id="importBtn">
+                        <i class="fas fa-file-import"></i> Impor Data
+                    </button>
+                </div>
+            </div>
+            
+            <!-- History Panel -->
+            <div class="panel">
+                <h2><i class="fas fa-history"></i> Riwayat Pertandingan</h2>
+                <div class="history-list" id="matchHistory">
+                    <!-- Match history will be added here -->
+                </div>
+                
+                <div class="info-box">
+                    <strong><i class="fas fa-lightbulb"></i> Catatan:</strong><br>
+                    - Babak monster: 1.1, 2.3, 3.3, 4.3, 5.3, dst (hanya ada 2 jenis monster yang berulang)<br>
+                    - Babak player: sisanya<br>
+                    - Setelah babak 1.4 langsung ke 2.1<br>
+                    - Setelah babak X.6 langsung ke (X+1).1<br>
+                    - Player yang sudah mati akan di-skip pada babak berikutnya
+                </div>
+            </div>
+        </div>
+        
+        <!-- Manual Setup Panel -->
+        <div class="panel setup-container">
+            <h2><i class="fas fa-edit"></i> Atur Lawan Manual</h2>
+            <p>Isi lawan untuk setiap babak:</p>
+            
+            <div class="setup-tools">
+                <div class="setup-input-group">
+                    <label for="monster1">Monster 1 (untuk 1.1):</label>
+                    <input type="text" class="setup-input" id="monster1" value="Monster A" placeholder="Nama Monster">
+                </div>
+                <div class="setup-input-group">
+                    <label for="monster2">Monster 2 (untuk 2.3, 3.3, dst):</label>
+                    <input type="text" class="setup-input" id="monster2" value="Monster B" placeholder="Nama Monster">
+                </div>
+            </div>
+            
+            <button class="btn btn-monster" id="applyMonstersBtn">
+                <i class="fas fa-dragon"></i> Terapkan Monster ke Semua Babak
+            </button>
+            
+            <div class="rounds-grid" id="roundsGrid">
+                <!-- Round cards will be generated here -->
+            </div>
+            
+            <div class="stage-controls">
+                <button class="btn btn-add" id="addStageBtn">
+                    <i class="fas fa-plus"></i> Tambah Babak
+                </button>
+                <button class="btn btn-remove" id="removeStageBtn">
+                    <i class="fas fa-minus"></i> Kurangi Babak
+                </button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-graduation-cap"></i> Sistem yang Diterapkan:</h3>
+            <ul>
+                <li><strong>Babak Monster:</strong> 1.1, 2.3, 3.3, 4.3, 5.3, dst (hanya ada 2 jenis monster yang berulang)</li>
+                <li><strong>Babak Player:</strong> Semua babak lainnya adalah player vs player</li>
+                <li><strong>Siklus 7 Player:</strong> 
+                    <ul>
+                        <li>Ada 7 player yang akan dihadapi secara berurutan</li>
+                        <li>Setelah player ke-7, kembali ke player ke-1</li>
+                        <li>Contoh: Babak 1.2 lawan Adalos → Babak 2.6 lawan Adalos → Babak 3.5 lawan Adalos</li>
+                    </ul>
+                </li>
+                <li><strong>Status Player:</strong>
+                    <ul>
+                        <li>Player yang sudah dikalahkan akan berstatus "Mati"</li>
+                        <li>Player yang mati akan di-skip pada babak berikutnya</li>
+                        <li>Klik tombol "Hidupkan Semua" untuk mengembalikan semua player ke status hidup</li>
+                    </ul>
+                </li>
+                <li><strong>Tanpa Fase Pemilihan:</strong> Setelah babak selesai langsung lanjut ke babak berikutnya</li>
+                <li><strong>Cara cepat:</strong> Gunakan tombol "Terapkan Siklus" untuk mengisi semua babak player secara otomatis</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>Magic Chess Opponent Setup &copy; 2023 | Sistem Siklus 7 Player dengan Status Mati</p>
+            <p class="version">Versi 2.0.0</p>
+        </footer>
+    </div>
+
+    <!-- Modal container -->
+    <div id="modalContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

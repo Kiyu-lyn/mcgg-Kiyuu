@@ -1,0 +1,567 @@
+/* ============================================
+   MODAL STYLES - FIXED INTERACTION ISSUES
+============================================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    animation: modalFadeIn 0.3s ease forwards;
+    touch-action: manipulation;
+    -webkit-overflow-scrolling: touch;
+}
+
+@keyframes modalFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    transform: translateY(20px);
+    animation: modalSlideUp 0.4s ease forwards 0.1s;
+    position: relative;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes modalSlideUp {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+}
+
+/* Modal Header */
+.modal-header {
+    padding: 25px 25px 15px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.8);
+    flex-shrink: 0;
+    touch-action: pan-y;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #60a5fa;
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+}
+
+.modal-close {
+    background: rgba(239, 68, 68, 0.1);
+    border: 2px solid #ef4444;
+    color: #ef4444;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(239, 68, 68, 0.3);
+}
+
+.modal-close:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-close:active {
+    transform: scale(0.95) rotate(90deg);
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 25px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    overflow-y: auto;
+    flex: 1;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    background: rgba(30, 41, 59, 0.8);
+    flex-shrink: 0;
+    touch-action: pan-y;
+}
+
+.modal-footer .btn {
+    min-width: 120px;
+    padding: 14px 28px;
+    font-weight: 600;
+    min-height: 52px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Modal Button Variants */
+.modal-footer .btn-secondary {
+    background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    color: white;
+}
+
+.modal-footer .btn-secondary:hover {
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+}
+
+.modal-footer .btn-secondary:active {
+    transform: scale(0.96);
+}
+
+.modal-footer .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.modal-footer .btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.modal-footer .btn-danger:active {
+    transform: scale(0.96);
+}
+
+/* Modal with form elements */
+.modal-input-group {
+    margin-bottom: 20px;
+    touch-action: pan-y;
+}
+
+.modal-input-group label {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.modal-input-group input,
+.modal-input-group select,
+.modal-input-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid #475569;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    min-height: 52px;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+.modal-input-group input:focus,
+.modal-input-group select:focus,
+.modal-input-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+.modal-input-group input:active,
+.modal-input-group select:active,
+.modal-input-group textarea:active {
+    transform: scale(0.99);
+}
+
+/* Modal list items */
+.modal-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-list-item {
+    padding: 14px 16px;
+    background: rgba(45, 55, 75, 0.7);
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #3b82f6;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
+    min-height: 52px;
+}
+
+.modal-list-item:hover {
+    background: rgba(45, 55, 75, 0.9);
+    transform: translateX(5px);
+}
+
+.modal-list-item:active {
+    transform: scale(0.98);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+/* Modal confirmation */
+.modal-confirmation {
+    text-align: center;
+    padding: 10px 0;
+    user-select: none;
+}
+
+.modal-confirmation-icon {
+    font-size: 3rem;
+    color: #ef4444;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+/* Modal loading */
+.modal-loading {
+    text-align: center;
+    padding: 30px 0;
+    user-select: none;
+}
+
+.modal-loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(59, 130, 246, 0.3);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Modal success/error states */
+.modal-success {
+    border-color: #10b981;
+}
+
+.modal-success .modal-header {
+    border-bottom-color: #10b981;
+}
+
+.modal-success .modal-content::before {
+    background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+}
+
+.modal-error {
+    border-color: #ef4444;
+}
+
+.modal-error .modal-header {
+    border-bottom-color: #ef4444;
+}
+
+.modal-error .modal-content::before {
+    background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+        max-height: 85vh;
+    }
+    
+    .modal-header {
+        padding: 20px 20px 15px;
+    }
+    
+    .modal-body {
+        padding: 20px;
+        font-size: 1rem;
+    }
+    
+    .modal-footer {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .modal-footer .btn {
+        min-width: 100%;
+        padding: 16px 24px;
+    }
+    
+    .modal-close {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .modal-body {
+        padding: 18px;
+    }
+    
+    .modal-close {
+        width: 36px;
+        height: 36px;
+        font-size: 1.3rem;
+    }
+    
+    .modal-input-group input,
+    .modal-input-group select,
+    .modal-input-group textarea {
+        font-size: 16px;
+        padding: 16px 14px;
+    }
+}
+
+/* Dark theme for modal file inputs */
+.modal-file-input {
+    position: relative;
+    margin-top: 10px;
+    touch-action: pan-y;
+}
+
+.modal-file-input input[type="file"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.modal-file-input label {
+    display: block;
+    padding: 20px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 2px dashed #3b82f6;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #60a5fa;
+    font-weight: 500;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
+}
+
+.modal-file-input label:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #60a5fa;
+}
+
+.modal-file-input label:active {
+    transform: scale(0.98);
+}
+
+.modal-file-input label i {
+    font-size: 1.4em;
+}
+
+/* Modal with tabs */
+.modal-tabs {
+    display: flex;
+    border-bottom: 1px solid #334155;
+    padding: 0 25px;
+    touch-action: pan-y;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-tab {
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3);
+}
+
+.modal-tab:hover {
+    color: #cbd5e1;
+}
+
+.modal-tab:active {
+    transform: scale(0.97);
+}
+
+.modal-tab.active {
+    color: #60a5fa;
+}
+
+.modal-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #3b82f6;
+    border-radius: 3px 3px 0 0;
+}
+
+.modal-tab-content {
+    display: none;
+    padding: 25px;
+    flex: 1;
+    overflow-y: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Touch device optimizations for modal */
+@media (hover: none) and (pointer: coarse) {
+    .modal-list-item:hover {
+        transform: none;
+    }
+    
+    .modal-list-item:active {
+        transform: scale(0.97);
+    }
+    
+    .modal-tab:hover {
+        color: #94a3b8;
+    }
+    
+    .modal-tab:active {
+        transform: scale(0.96);
+    }
+    
+    .modal-close:hover {
+        transform: none;
+    }
+    
+    .modal-close:active {
+        transform: scale(0.9);
+    }
+    
+    .modal-file-input label:hover {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: #3b82f6;
+    }
+    
+    .modal-file-input label:active {
+        transform: scale(0.97);
+        background: rgba(59, 130, 246, 0.2);
+    }
+    
+    /* Larger touch targets for mobile */
+    .modal-footer .btn {
+        min-height: 56px;
+        padding: 16px 28px;
+    }
+    
+    .modal-list-item {
+        min-height: 56px;
+        padding: 16px 18px;
+    }
+    
+    .modal-tab {
+        padding: 20px 22px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+    }
+}
